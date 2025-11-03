@@ -97,8 +97,8 @@ Each branch has its own build history and parallel stage view.
 flowchart TD
     A[GitHub Repository] --> B[feature-login Branch]
     A --> C[feature-payment Branch]
-    B --> D[Jenkinsfile: Build | Test | Deploy (Parallel)]
-    C --> E[Jenkinsfile: Build | Test | Deploy (Parallel)]
+    B --> D[Jenkinsfile: Build → Test → Deploy (Parallel)]
+    C --> E[Jenkinsfile: Build → Test → Deploy (Parallel)]
     D --> F[Jenkins Multibranch Pipeline]
     E --> F
     F --> G[Parallel Stage Execution]
