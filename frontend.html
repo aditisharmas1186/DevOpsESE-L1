@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newsfeed App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .status {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #10b981;
+            color: white;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .news-grid {
+            display: grid;
+            gap: 20px;
+        }
+        .news-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .news-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        .news-meta {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .news-meta span {
+            margin-right: 15px;
+        }
+        .loading {
+            text-align: center;
+            color: white;
+            font-size: 18px;
+            padding: 40px;
+        }
+        .error {
+            background: #ef4444;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .endpoint-info {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .endpoint-info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .endpoint {
+            background: #f3f4f6;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 5px 0;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Newsfeed App</h1>
+            <p>Kubernetes Deployment Demo</p>
+            <div class="status" id="status">Checking backend...</div>
+        </header>
+
+        <div class="endpoint-info">
+            <h3>Available API Endpoints:</h3>
+            <code class="endpoint">GET /api/health - Health check</code>
+            <code class="endpoint">GET /api/news - Get all news</code>
+            <code class="endpoint">GET /api/news/&lt;id&gt; - Get news by ID</code>
+        </div>
+
+        <div id="news-container">
+            <div class="loading">Loading news...</div>
+        </div>
+    </div>
+
+    <script>
+        // Use same server (frontend server proxies to backend)
+        const BACKEND_URL = window.location.origin;
+
+        async function checkHealth() {
+            try {
+                const response = await fetch(`${BACKEND_URL}/api/health`);
+                const data = await response.json();
+                document.getElementById('status').textContent = `Backend: ${data.status}`;
+                document.getElementById('status').style.background = '#10b981';
+            } catch (error) {
+                document.getElementById('status').textContent = 'Backend: Offline';
+                document.getElementById('status').style.background = '#ef4444';
+            }
+        }
+
+        async function loadNews() {
+            try {
+                const response = await fetch(`${BACKEND_URL}/api/news`);
+                const result = await response.json();
+
+                if (result.success) {
+                    displayNews(result.data);
+                } else {
+                    throw new Error('Failed to load news');
+                }
+            } catch (error) {
+                document.getElementById('news-container').innerHTML =
+                    `<div class="error">Error loading news: ${error.message}</div>`;
+            }
+        }
+
+        function displayNews(articles) {
+            const container = document.getElementById('news-container');
+            container.innerHTML = '<div class="news-grid">' +
+                articles.map(article => `
+                    <div class="news-card">
+                        <h3>${article.title}</h3>
+                        <div class="news-meta">
+                            <span>By ${article.author}</span>
+                            <span>${article.date}</span>
+                        </div>
+                    </div>
+                `).join('') +
+            '</div>';
+        }
+
+        // Initialize
+        checkHealth();
+        loadNews();
+
+        // Refresh health status every 30 seconds
+        setInterval(checkHealth, 30000);
+    </script>
+</body>
+</html>
