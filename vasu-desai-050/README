@@ -1,0 +1,25 @@
+# Vasu Desai - 22070122050 - Task 7
+
+## GitOps based Kubernetes Deployment (App: Polling App)
+
+- Repository: `k8s-gitops-demo`
+- Branches: 
+  - `dev` (test cluster)
+  - `prod` (production cluster)
+
+Jenkins pipeline applies manifests based on branch and deploys polling app accordingly.
+
+**Output**: Jenkins pipeline deploys to correct environment
+
+## Images
+- Jenkins pipeline run (deployed to dev/prod):
+  ![Jenkins pipeline](images/jenkins-pipeline.png)
+
+- Polling app deployed (service/ingress view or app UI):
+  ![Polling app](images/polling-app.png)
+
+- Kubernetes Cluster:
+  ![Cluster](images/cluster.png)
+
+## Outcome
+Successfully completed the pipeline on Jenkins and deployed polling app
