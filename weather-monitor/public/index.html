@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Monitor APP- Choose City</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-brand">
+          <i class="fas fa-cloud-sun"></i>
+          <span>WeatherMonitor</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="pune.html" class="nav-link">Pune</a></li>
+          <li><a href="mumbai.html" class="nav-link">Mumbai</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+      <div class="home-page">
+        <div class="welcome-section">
+          <h1>Welcome to Weather Monitor App</h1>
+          <p>Check weather for different cities across India</p>
+        </div>
+
+        <div class="city-grid">
+          <div class="city-card">
+            <div class="city-icon">
+              <i class="fas fa-city"></i>
+            </div>
+            <h2>Pune</h2>
+            <p>City of hills and IT industry</p>
+            <p class="temp-info">~28°C</p>
+            <a href="pune.html" class="btn-primary"> View Weather </a>
+          </div>
+
+          <div class="city-card">
+            <div class="city-icon">
+              <i class="fas fa-water"></i>
+            </div>
+            <h2>Mumbai</h2>
+            <p>Financial capital with coastal vibes</p>
+            <p class="temp-info">~32°C</p>
+            <a href="mumbai.html" class="btn-primary"> View Weather </a>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <h3>About This App</h3>
+          <p>
+            This is a simple weather monitoring application built with static
+            HTML, CSS, and JavaScript.
+          </p>
+          <p>
+            Weather data updates automatically when you visit each city page.
+          </p>
+          <div class="stats">
+            <div class="stat">
+              <strong>2</strong>
+              <span>Cities</span>
+            </div>
+            <div class="stat">
+              <strong>Static</strong>
+              <span>Pages</span>
+            </div>
+            <div class="stat">
+              <strong>Docker</strong>
+              <span>Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
+
+
+
