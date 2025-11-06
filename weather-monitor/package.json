@@ -1,0 +1,5 @@
+{
+  "name": "weather-monitor-static",
+  "version": "1.0.0",
+  "description": "Static weather app with Python HTTP server"
+}
